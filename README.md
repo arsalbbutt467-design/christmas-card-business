@@ -1,10 +1,10 @@
 # Evergreen Greetings
 
-A responsive, personalized Christmas and New Year greeting card built with plain HTML, CSS, and JavaScript. No build step, paid API, account, or external asset is required for the card and demo editor. Money gifts are demo-only until a real backend and approved payment provider are configured.
+A responsive Evergreen Greetings website and personalized Christmas/New Year card app built with plain HTML, CSS, and JavaScript. No build step, paid API, account, or external asset is required for the card and demo editor. Money gifts are demo-only; no checkout or payment provider is configured.
 
 ## Run locally
 
-1. Keep `index.html`, `style.css`, and `script.js` together in the same folder.
+1. Keep `index.html`, `style.css`, `script.js`, `pricing.js`, `contact-config.js`, and `contact.js` together in the same folder.
 2. Open `index.html` in Chrome, Edge, or another modern browser.
 3. The public greeting is the default view. Select **Create a greeting** to open the separate editor.
 4. Edit the recipient, message, sender, and occasion. The card preview and share link update as you type. Select **Copy** to copy the link.
@@ -16,7 +16,31 @@ Clipboard access can be restricted when a page is opened as a local file. If aut
 
 The site includes a web app manifest, app icons, and a service worker. Installation and service workers require HTTPS or `localhost`; opening `index.html` directly as a file does not enable PWA installation. On Android and supported desktop browsers, use **Install App** when it appears. On iPhone or iPad, open the site in Safari, tap **Share**, choose **Add to Home Screen**, then tap **Add**. The in-app **Add to Home Screen** button shows these steps.
 
-The service worker caches only the fixed static stylesheet, script, manifest, icons, and offline page. It does not cache page navigations, URL query strings, form submissions, or cross-origin Apps Script responses. Offline navigation shows a static message explaining that orders require an internet connection; it does not display a success confirmation or queue an order. Personalized card URLs need an internet connection to open.
+The service worker caches only the fixed static stylesheet, scripts, manifest, icons, and offline page. It does not cache page navigations, URL query strings, form submissions, or cross-origin Apps Script responses. Offline navigation shows a static message explaining that orders require an internet connection; it does not display a success confirmation or queue an order. Personalized card URLs and informational pages need an internet connection to open.
+
+## Website pages and proposed pricing
+
+The homepage includes the card collection, how-it-works steps, proposed pricing, project information, FAQ previews, and support guidance. The full **About**, **FAQ**, **Contact**, **Privacy**, **Terms**, and **Refund Policy** pages are linked from the footer. The legal pages describe the current implementation and require owner/legal review before being treated as final terms.
+
+The root `sitemap.xml` lists the public site and information pages; `robots.txt` allows crawling and points to that sitemap. Static Open Graph and Twitter metadata describe the public homepage. Share previews for individualized query-string cards remain generic because GitHub Pages cannot render per-URL server-side metadata.
+
+`pricing.js` is the editable proposed-price catalog. It contains PKR 199/399/599 and USD 2.99/4.99/7.99 as requested, with per-package `features` arrays for future owner-approved descriptions. The values are explicitly unapproved and inactive. They are display-only proposals: there is no checkout, payment method, or price submission in the order workflow. Do not treat them as active offers until the owner approves scope and prices and a real payment system is separately approved and verified.
+
+`contact-config.js` is the editable support-channel configuration. Its email and WhatsApp URL are intentionally blank; set only real owner-approved details. A valid business email renders a `mailto:` link, and a WhatsApp link is accepted only for an HTTPS `wa.me/<8–15 digits>` URL. No business address is configured. The contact page does not collect messages because no support inbox or form service is connected. Order support instructions direct customers to the marketplace used to arrange the order.
+
+## Local checks and project layout
+
+Run the dependency-free isolated checks from the project root with `node tests/verify-project.js`. They test required files, JavaScript syntax, source references, design names, endpoint preservation, pricing data, personalized URL encoding, metadata, sitemap, robots, PWA cache policy, and contact/privacy configuration. They do not call Apps Script, create an order, write a spreadsheet row, or simulate a live payment.
+
+The root contains the static site pages, `script.js`, `pricing.js`, contact configuration and PWA assets. `apps-script/Code.gs` contains the separate order endpoint source; `supabase/` contains an inactive money-gift prototype; `icons/` contains PWA assets; and `tests/` contains local-only verification.
+
+Release and operational documents:
+
+- `RELEASE_CHECKLIST.md`
+- `SECURITY_REVIEW.md`
+- `PAYMENT_READINESS.md`
+- `ADMIN_ROADMAP.md`
+- `TEST_REPORT.md`
 
 ## Customer orders and private Google Sheet
 
@@ -132,20 +156,20 @@ Supabase may provide a free tier for an initial backend; verify current quotas, 
 
 ## Publish with GitHub Pages (free)
 
-The existing repository is [arsalbbutt467-design/merry-christmas-business](https://github.com/arsalbbutt467-design/merry-christmas-business), with the live site at [arsalbbutt467-design.github.io/merry-christmas-business](https://arsalbbutt467-design.github.io/merry-christmas-business/). Update that repository rather than creating a second one. Keep `index.html`, `style.css`, and `script.js` in the repository root, and include `README.md`, `apps-script/`, and `supabase/` so the setup and architecture links work. Apps Script code is not executed by GitHub Pages.
+The existing repository is [arsalbbutt467-design/christmas-card-business](https://github.com/arsalbbutt467-design/christmas-card-business), with the live site at [arsalbbutt467-design.github.io/christmas-card-business](https://arsalbbutt467-design.github.io/christmas-card-business/). Update that repository rather than creating a second one. Keep `index.html`, `style.css`, and `script.js` in the repository root, and include `README.md`, `apps-script/`, and `supabase/` so the setup and architecture links work. Apps Script code is not executed by GitHub Pages.
 
 1. Review the files you intend to publish and make sure no `.env` file, spreadsheet ID, or private credential is included.
 2. Upload or push the updated project files to the existing repository's `main` branch. Preserve the root-file and folder layout above.
 3. Open the repository's **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save if Pages is not already configured that way.
-4. Wait for the Pages deployment to finish. The published address is `https://arsalbbutt467-design.github.io/merry-christmas-business/`.
-5. Test the public card at that address. Test the separate editor by adding `?editor=1`: `https://arsalbbutt467-design.github.io/merry-christmas-business/?editor=1`. Do not add a `/editor` path; the editor is a query-string mode.
+4. Wait for the Pages deployment to finish. The published address is `https://arsalbbutt467-design.github.io/christmas-card-business/`.
+5. Test the public card at that address. Test the separate editor by adding `?editor=1`: `https://arsalbbutt467-design.github.io/christmas-card-business/?editor=1`. Do not add a `/editor` path; the editor is a query-string mode.
 6. Test a personalized New Year card using the public address and a query string, for example:
 
    ```text
    https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/?name=Zo%C3%AB%20Lee&message=Peace%20%26%20joy%20to%20you%21&from=Arsal&theme=newyear
    ```
 
-7. Test the editor's live preview, copy link, and reset. Confirm that `style.css` and `script.js` load in browser developer tools, the console has no errors, and the card fits a narrow mobile viewport.
+7. Test the homepage sections, pricing-market selector, editor's live preview, copy link, and reset. Confirm that `style.css`, `pricing.js`, and `script.js` load in browser developer tools, the console has no errors, and the card fits a narrow mobile viewport.
 8. Test the order form at `?order=1`. Verify the confirmed order ID matches exactly one row in the private sheet; if using a test order, remove its row after verification. If the endpoint is unavailable, the form must report that no order is confirmed. If trying a money-gift preview, confirm the editor, card, claim dialog, and order form say **DEMO**. Demo gifts are not payments or payouts.
 9. GitHub Pages updates only after changes are committed or uploaded to the repository; editing a separate local folder does not publish those changes automatically.
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arsalbbutt467-design.github.io/christmas-card-business/sitemap.xml

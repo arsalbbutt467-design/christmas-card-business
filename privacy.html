@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b18">
+  <meta name="description" content="Privacy information for Evergreen Greetings, including order-request data, personalized links, local demo storage, and the service worker.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy · Evergreen Greetings">
+  <meta property="og:description" content="Learn what data the card editor and order-request form handle.">
+  <meta property="og:image" content="https://arsalbbutt467-design.github.io/christmas-card-business/icons/icon-512.png">
+  <link rel="canonical" href="https://arsalbbutt467-design.github.io/christmas-card-business/privacy.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Privacy · Evergreen Greetings</title>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header page-header">
+      <a class="brand" href="./" aria-label="Evergreen Greetings home"><span class="brand-mark" aria-hidden="true">✦</span><span>Evergreen <span class="brand-light">Greetings</span></span></a>
+      <nav class="page-navigation" aria-label="Main navigation">
+        <a href="./">Home</a><a href="./about.html">About</a><a href="./contact.html">Contact</a>
+      </nav>
+    </header>
+    <main class="content-page policy-content">
+      <p class="home-eyebrow">PRIVACY</p>
+      <h1>Privacy information</h1>
+      <p class="content-lead">Draft for owner and appropriate legal review. This page describes the data handling visible in the current website source and is not a certification of legal compliance.</p>
+      <section class="content-panel">
+        <h2>Card editor and share links</h2>
+        <p>The editor runs in your browser. The recipient name, greeting message, sender name, occasion, and design are encoded in a shareable URL so the card can be displayed to anyone who opens it. Do not put confidential information in a greeting or share a link with someone who should not see it.</p>
+        <p>The optional demo-gift preview stores its demo amount, note, and simulated state in this browser's local storage. It is not a payment or payout record. A share URL contains a gift identifier, not the demo note or amount; the demo details remain available only in the browser profile that created them.</p>
+      </section>
+      <section class="content-panel">
+        <h2>Order-request information</h2>
+        <p>If you submit the order form, it sends your name, email address, recipient name, occasion, greeting, sender name, card design, optional demo gift selection and note, additional instructions, and a submission key to the configured Google Apps Script endpoint. The script is designed to save an order request in a restricted Google Sheet and return an Order ID and personalized card link after verifying the saved row.</p>
+        <p>The order form does not process a payment or send an email receipt. The source does not log customer fields or delivery URLs. Google Apps Script and Google Sheets are external services and handle data under their own terms and privacy practices.</p>
+      </section>
+      <section class="content-panel">
+        <h2>Storage, analytics, and retention</h2>
+        <p>The current source does not include an analytics or advertising integration. The service worker caches a fixed list of static files; it does not cache page navigations, personalized query-string URLs, order form submissions, or cross-origin Apps Script responses.</p>
+        <p>No automated retention or deletion schedule is configured in this repository. The website does not provide an automated privacy-request channel because business support contact details are not configured. If you placed an order through a marketplace, use that marketplace's support channel.</p>
+      </section>
+      <section class="content-panel">
+        <h2>Payments and changes</h2>
+        <p>No checkout or payment provider is connected. Money-gift features are demonstrations only; never submit payment credentials through this website. This notice must be updated if data practices, third-party services, or contact channels change.</p>
+        <p>Read the <a href="./terms.html">Terms</a> and <a href="./refund-policy.html">Refund policy</a>.</p>
+      </section>
+    </main>
+    <footer class="site-footer page-footer">
+      <p>A small reminder that the best gifts are the ones we share.</p>
+      <nav class="footer-navigation" aria-label="Policy links"><a href="./about.html">About</a><a href="./faq.html">FAQ</a><a href="./contact.html">Contact</a><a href="./terms.html">Terms</a><a href="./refund-policy.html">Refund policy</a></nav>
+      <p class="footer-disclaimer">No checkout or payment processing is available on this website.</p>
+    </footer>
+  </div>
+</body>
+</html>

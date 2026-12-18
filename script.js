@@ -60,6 +60,9 @@
   const demoGiftStoragePrefix = "evergreen-demo-gift-v1:";
   const editorMode = params.get("editor") === "1";
   const orderMode = !editorMode && params.get("order") === "1";
+  const hasPersonalizedCard = ["name", "message", "from", "theme", "design", "card", "gift"]
+    .some((key) => params.has(key));
+  const homeMode = !editorMode && !orderMode && !hasPersonalizedCard;
   let deferredInstallPrompt = null;
   let currentValues = null;
   let activeDemoGiftId = params.get("gift");
@@ -189,9 +192,11 @@
     card.dataset.theme = values.theme;
     card.dataset.design = getDesign(values.design);
     document.body.classList.toggle("theme-newyear", newYear);
-    document.title = newYear
-      ? "A Happy New Year Greeting Made for You"
-      : "A Christmas Greeting Made for You";
+    document.title = homeMode
+      ? "Evergreen Greetings — Personal Holiday Cards"
+      : newYear
+        ? "A Happy New Year Greeting Made for You"
+        : "A Christmas Greeting Made for You";
 
     const gift = values.gift;
     giftOffer.hidden = !gift || !gift.enabled;
@@ -380,6 +385,97 @@
     }
 
     return `eg-${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+  }
+
+  function setupPricing() {
+    const marketSelect = document.getElementById("pricing-market");
+    const pricingGrid = document.getElementById("pricing-grid");
+    const pricingStatus = document.getElementById("pricing-catalog-status");
+    const catalog = window.EVERGREEN_PRICING;
+    if (!marketSelect || !pricingGrid || !pricingStatus) {
+      return;
+    }
+
+    if (!catalog || !catalog.markets || typeof catalog.markets !== "object") {
+      pricingStatus.textContent = "Proposed pricing is unavailable. No checkout or payment is enabled.";
+      console.error("[Evergreen pricing] The editable pricing catalog is missing or invalid.");
+      return;
+    }
+
+    function renderPricing() {
+      const market = catalog.markets[marketSelect.value];
+      if (
+        !market ||
+        typeof market.label !== "string" ||
+        !Array.isArray(market.packages) ||
+        typeof market.currency !== "string" ||
+        !/^[A-Z]{3}$/.test(market.currency) ||
+        market.packages.some((item) =>
+          !item ||
+          typeof item.name !== "string" ||
+          typeof item.price !== "number" ||
+          !Number.isFinite(item.price) ||
+          item.price < 0 ||
+          !Array.isArray(item.features) ||
+          !item.features.every((feature) => typeof feature === "string")
+        )
+      ) {
+        pricingGrid.replaceChildren();
+        pricingStatus.textContent = "Proposed pricing for this region is unavailable. No checkout or payment is enabled.";
+        console.error("[Evergreen pricing] The selected catalog entry is invalid.", {
+          market: marketSelect.value
+        });
+        return;
+      }
+
+      pricingGrid.replaceChildren();
+      market.packages.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "pricing-card";
+        const label = document.createElement("p");
+        label.className = "proposal-label";
+        label.textContent = "PROPOSED · INACTIVE";
+        const title = document.createElement("h3");
+        title.textContent = item.name;
+        const amount = document.createElement("p");
+        amount.className = "pricing-amount";
+        amount.textContent = new Intl.NumberFormat(undefined, {
+          style: "currency",
+          currency: market.currency,
+          minimumFractionDigits: market.currency === "PKR" ? 0 : 2,
+          maximumFractionDigits: 2
+        }).format(item.price);
+        const currency = document.createElement("p");
+        currency.className = "pricing-currency";
+        currency.textContent = `${market.label} · ${market.currency}`;
+        const description = document.createElement("p");
+        description.className = "pricing-description";
+        description.textContent = item.features.length
+          ? "Suggested features:"
+          : "Package features and final price require owner approval.";
+        if (item.features.length) {
+          const features = document.createElement("ul");
+          features.className = "pricing-features";
+          item.features.forEach((feature) => {
+            const featureItem = document.createElement("li");
+            featureItem.textContent = feature;
+            features.appendChild(featureItem);
+          });
+          description.appendChild(features);
+        }
+        const requestLink = document.createElement("a");
+        requestLink.className = "button button-secondary";
+        requestLink.href = "?order=1";
+        requestLink.textContent = "View order request";
+        card.append(label, title, amount, currency, description, requestLink);
+        pricingGrid.appendChild(card);
+      });
+
+      pricingStatus.textContent = "Proposal only — inactive and not approved. The order form does not charge or confirm payment.";
+    }
+
+    marketSelect.addEventListener("change", renderPricing);
+    renderPricing();
   }
 
   function setupPwaInstall() {
@@ -928,6 +1024,7 @@
       : null)
   };
 
+  document.body.classList.toggle("home-mode", homeMode);
   renderCard(currentValues);
 
   if (editorMode) {
@@ -980,6 +1077,7 @@
 
   setupOrderForm();
   setupPwaInstall();
+  setupPricing();
 
   if (editorMode) {
     function handleLivePreview() {

@@ -1,10 +1,13 @@
 "use strict";
 
 const CACHE_PREFIX = "evergreen-greetings-static-";
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 const STATIC_ASSETS = [
   "./style.css",
   "./script.js",
+  "./pricing.js",
+  "./contact-config.js",
+  "./contact.js",
   "./manifest.json",
   "./offline.html",
   "./icons/favicon-32.png",
