@@ -8,11 +8,11 @@ Run:
 node tests/verify-project.js
 ```
 
-The suite checks required files, JavaScript syntax, all eight design names, the existing endpoint string, local references, duplicate IDs, SEO metadata, sitemap entries, inactive pricing, empty contact configuration, PWA manifest/cache safeguards, URL round trips, and absence of test submission scripts.
+The suite checks required files, JavaScript syntax, all eight design names, the existing endpoint string, local references, duplicate IDs, homepage main-landmark structure, SEO metadata, sitemap entries, inactive pricing, empty contact configuration, PWA manifest/cache safeguards, URL round trips, and absence of test submission scripts.
 
 It does not submit a form or write test data externally.
 
-**Most recent local run:** 13 checks passed, 0 failed.
+**Most recent local run:** 14 checks passed, 0 failed.
 
 ## Manual verification still required
 
