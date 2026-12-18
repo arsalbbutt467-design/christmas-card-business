@@ -11,7 +11,7 @@
   };
   const ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbxokZ2X0ILyX9HioOcOoJJpaxo-zNKUN_Rsrup0NuKZ1DJjVzl42Q4fEeNnJ1gLVY4RDA/exec";
   const DELIVERY_CARD_ORIGIN = "https://arsalbbutt467-design.github.io";
-  const DELIVERY_CARD_PATH = "/merry-christmas-business/";
+  const DELIVERY_CARD_PATH = "/christmas-card-business/";
   const params = new URLSearchParams(window.location.search);
   const allowedThemes = ["christmas", "newyear"];
   const allowedDesigns = [
